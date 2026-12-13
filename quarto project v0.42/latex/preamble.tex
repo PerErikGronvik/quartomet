@@ -1,0 +1,28 @@
+\usepackage{duoprojectforside}
+\usepackage{caption}
+\usepackage{csquotes}
+\usepackage{varioref}
+\usepackage{setspace}
+\usepackage[document]{ragged2e}
+\onehalfspacing
+\captionsetup{
+  justification=raggedright,
+  singlelinecheck=false,
+  labelfont=bf,
+  textfont=bf
+}
+\setlength{\intextsep}{6pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+
+\makeatletter
+\EditInstance{heading}{chapter}{%
+  after-penalty-vspace=0pt,
+  after-vspace=12pt,
+  text=\@empty
+}
+\EditInstance{headformat}{chapter}{%
+  separator-a=\@empty,
+  separator-b=\hspace{0.5em}
+}
+\makeatother

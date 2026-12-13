@@ -1,0 +1,72 @@
+---
+title: "Thesis Title"
+author: "Your Name"
+date: today
+candidate: "Your candidate number"
+course: "Course name"
+credits: "Credits"
+department: "Department of Computer Science"
+number-sections: true
+crossref:
+  chapters: true
+fig-cap-location: top
+---
+
+```{=latex}
+\frontmatter
+```
+
+# Abstract {.unnumbered}
+
+Replace this text with a concise summary of the thesis. Add `\addcontentsline{toc}{chapter}{Abstract}` in a LaTeX block if the abstract should appear in the table of contents.
+
+# Acknowledgements {.unnumbered}
+
+Optionally acknowledge contributions and support.
+
+```{=latex}
+\tableofcontents
+\listoffigures
+\listoftables
+\mainmatter
+```
+
+# Introduction
+
+Introduce the topic, explain its relevance, and state the research question and objectives.
+
+## Background and motivation
+
+Develop the context for the study and cite sources using Quarto syntax. In a mixed methods design, quantitative and qualitative strands can be analyzed separately and then integrated to address the research question [@CreswellPlanoClark2018], as illustrated in @fig-mixed-methods-overview.
+
+![Mixed methods integration process](figures/mixed-methods-overview.png){#fig-mixed-methods-overview fig-pos="H" fig-alt="Quantitative and qualitative data are collected and analyzed separately, then integrated and interpreted to answer the research question."}
+
+*Note.* The quantitative and qualitative strands are analyzed separately and then integrated to inform the interpretation and address the research question.
+
+## Research question
+
+State the central question and any subsidiary questions.
+
+# Literature review
+
+Synthesize relevant research and identify the gap addressed by the thesis. A scoping review can help map the extent and nature of research on a topic [@ArkseyOmalley2005].
+
+# Methodology
+
+Describe the research design, data, analytical methods, and ethical considerations.
+
+# Results
+
+Present the findings, using Quarto cross-references for figures and tables where appropriate.
+
+# Discussion
+
+Interpret the findings in relation to the research question and prior work. Discuss limitations.
+
+# Conclusion
+
+Summarize the main contribution and suggest relevant further work.
+
+```{=latex}
+\backmatter
+```

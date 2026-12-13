@@ -1,0 +1,30 @@
+# Template version: 0.42
+project:
+  type: default
+profile:
+  group:
+    - [real_apa7, apa7_oslomet_norsk, ap7_oslomet_english]
+
+bibliography: mybib.bib
+lang: en-US
+
+format:
+  pdf:
+    pdf-engine: lualatex
+    keep-tex: true
+    documentclass: oslomet-report
+    papersize: a4
+    classoption:
+      - USenglish
+      - 12pt
+    top-level-division: chapter
+    number-sections: true
+    toc: false
+    lof: false
+    lot: false
+    colorlinks: true
+    link-citations: true
+    pdf-standard: ua-2
+    include-in-header: latex/preamble.tex
+    template-partials:
+      - latex/title.tex

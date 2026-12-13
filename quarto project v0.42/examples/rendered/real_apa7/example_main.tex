@@ -1,0 +1,437 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  british,
+  UKenglish,
+  12pt]{oslomet-report}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{oslomet-cover}
+\usepackage{csquotes}
+\usepackage{varioref}
+\usepackage[document]{ragged2e}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Citation and reference examples},
+  pdfauthor={Example Author},
+  pdflang={en-GB},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Citation and reference examples}
+\author{Example Author}
+\date{2026-10-11}
+\AtBeginDocument{%
+  \duoforside[
+    dept={Department of Computer Science},
+    program={Applied Computer and Information Technology (ACIT) - Phase X},
+    long
+  ]
+}
+\let\maketitle\relax
+\begin{document}
+\maketitle
+
+
+\frontmatter
+
+\chapter*{About these examples}\label{about-these-examples}
+\addcontentsline{toc}{chapter}{About these examples}
+
+This is a separate, disposable example document. The thesis source
+\texttt{main.qmd} and its bibliography are unchanged. Keep only examples
+relevant to your thesis and replace the demonstration material.
+
+Some records below are deliberately fictional and use placeholder
+authors, titles, or \texttt{example.org} URLs. They demonstrate citation
+mechanics only and must not be presented as evidence. Bibliographic
+formatting is governed by the selected Quarto citation profile; compare
+the rendered output with the applicable APA manual and course
+instructions.
+
+\chapter{Introduction}\label{introduction}
+
+\section{Citation mechanics}\label{citation-mechanics}
+
+A \textbf{paraphrase} restates an idea in your own words and cites its
+source, as here (Arksey \& O'Malley, 2005). A \textbf{narrative
+citation} places the author in the sentence: Creswell \& Plano Clark
+(2018) describe a mixed methods research design. The existing real book
+and article records are retained here as examples of a book and a
+journal article.
+
+Citation syntax for different author counts can be demonstrated with the
+fictional records: one author (A. Example, 2024), two authors (B.
+Example \& Sample, 2024), and three or more authors (D. Example et al.,
+2024). APA 7 shortens citations for works with three or more authors
+from the first citation; the selected style applies the exact
+punctuation and localized form.
+
+A \textbf{direct quotation} needs a locator. The following quotation and
+page number are fictional: (``A cloud service can scale with measured
+demand'' A. Example, 2024, p. 12). Use a page locator for paginated
+works; for an unpaginated online source, use a locator such as a section
+heading or paragraph number when available, for example (Mell \& Grance,
+2011, sec.~2). Do not invent a locator for a source that does not
+provide one.
+
+For multiple works in one parenthetical citation, separate the citation
+items with semicolons: (A. Example, 2024; B. Example \& Sample, 2024;
+Mell \& Grance, 2011). The selected citation style determines their
+final ordering and punctuation.
+
+For an organizational author, introduce its name and abbreviation in the
+prose, then suppress the repeated author in the citation: The Example
+Cloud Institute (ECI) describes a fictional cloud service model (2025).
+In later prose, use the established abbreviation: ECI discusses
+fictional service characteristics (2025). Confirm whether the
+abbreviation remains clear and appropriate in the thesis context. NIST
+SP 800-145 is instead authored by Mell and Grance (Mell \& Grance,
+2011).
+
+Two fictional works by the same author in the same year are cited
+together here: (Morgan, 2024a, 2024b). Citeproc should disambiguate
+matching author-year entries in the rendered citations and reference
+list; the suffix assignment depends on the records and style, so do not
+manually assume which title receives ``a'' or ``b''.
+
+For a source with no named author and no publication date, cite by title
+and let the selected style supply its missing-date convention:
+(\emph{Cloud Adoption Checklist}, n.d.). The title, URL, and access date
+in that record are demonstration data. OsloMet programme instructions
+for online-source access dates take precedence; this example records an
+access date for the online item.
+
+A \textbf{secondary citation} is for a work you have not read directly.
+If Original Researcher (1998) is mentioned in a source you consulted,
+describe it in prose as ``Original Researcher (1998, as cited in Review
+Author, 2024)'' and cite the consulted work, for example (Review, 2024).
+Include only the consulted work in the reference list. Replace this
+illustrative wording with the exact form required by the selected manual
+and language.
+
+\section{Cloud and research-source
+examples}\label{cloud-and-research-source-examples}
+
+The bibliography includes a journal article, a book, a technical report,
+a named edition of a standard, a changing/undated webpage, and a thesis.
+For a cloud security discussion, a reader may cite a specific edition of
+a standard, such as ISO/IEC 27017:2015 (International Organization for
+Standardization, 2015). Cite the edition actually consulted; do not
+silently substitute a later revision.
+
+The technical report entry demonstrates an institutional report number
+and DOI (Mell \& Grance, 2011). The undated webpage entry demonstrates a
+retrieval date for an online source (\emph{Cloud Adoption Checklist},
+n.d.). The thesis entry is conditional: retain it only if a thesis or
+dissertation is actually cited (Student, 2023).
+
+\section{Generative AI and
+disclosure}\label{generative-ai-and-disclosure}
+
+OsloMet's
+\href{https://student.oslomet.no/en/veiledning-kunstig-intelligens-studentoppgaver}{guidance
+for using AI in student assignments} says AI should not normally be
+treated like a conventional source in the text or reference list. It
+recommends explaining how and why AI was used; when material generated
+by AI is copied directly, identify it clearly and add a footnote
+explaining its origin. Check the linked guidance and the instructions
+for the specific course or thesis before submission.
+
+An AI citation is not a substitute for any separate disclosure required
+by the course. A sample declaration, placed after the references when
+required, appears at the end of this document.
+
+\chapter{Conclusion}\label{conclusion}
+
+Delete this example document or remove unused examples before adapting
+it for thesis writing. Check citation/reference-list correspondence:
+cited works should have matching reference entries, and uncited entries
+should normally be removed, subject to the applicable manual's
+exceptions.
+
+\backmatter
+
+\chapter*{References}\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-ArkseyOmalley2005}
+Arksey, H., \& O'Malley, L. (2005). Scoping studies: Towards a
+methodological framework. \emph{International Journal of Social Research
+Methodology}, \emph{8}(1), 19--32.
+\url{https://doi.org/10.1080/1364557032000119616}
+
+\bibitem[\citeproctext]{ref-NoAuthorNoDateWeb}
+\emph{Cloud adoption checklist}. (n.d.). Retrieved 11 October 2026, from
+\url{https://example.org/cloud-adoption-checklist}
+
+\bibitem[\citeproctext]{ref-CreswellPlanoClark2018}
+Creswell, J. W., \& Plano Clark, V. L. (2018). \emph{Designing and
+conducting mixed methods research} (3rd edn). SAGE Publications.
+
+\bibitem[\citeproctext]{ref-OneAuthor2024}
+Example, A. (2024). A fictional study of elastic cloud workloads.
+\emph{Journal of Example Computing}, \emph{1}(1), 10--20.
+
+\bibitem[\citeproctext]{ref-TwoAuthors2024}
+Example, B., \& Sample, C. (2024). A fictional study of cloud service
+reliability. \emph{Journal of Example Computing}, \emph{1}(2), 21--30.
+
+\bibitem[\citeproctext]{ref-ExampleCloudInstitute2025}
+Example Cloud Institute. (2025). \emph{A fictional cloud service model}
+(ECI-TR-25-01). Example Cloud Institute.
+\url{https://example.org/reports/cloud-service-model}
+
+\bibitem[\citeproctext]{ref-ThreeAuthors2024}
+Example, D., Sample, E., \& Writer, F. (2024). A fictional study of
+distributed cloud systems. \emph{Journal of Example Computing},
+\emph{1}(3), 31--40.
+
+\bibitem[\citeproctext]{ref-ISO27017}
+International Organization for Standardization. (2015).
+\emph{Information technology: Security techniques: Code of practice for
+information security controls based on ISO/IEC 27002 for cloud services
+(ISO/IEC 27017:2015)}. International Organization for Standardization.
+\url{https://www.iso.org/standard/43757.html}
+
+\bibitem[\citeproctext]{ref-NISTCloud2011}
+Mell, P., \& Grance, T. (2011). \emph{The NIST definition of cloud
+computing} (Special Publication Nos 800-145). National Institute of
+Standards; Technology. \url{https://doi.org/10.6028/NIST.SP.800-145}
+
+\bibitem[\citeproctext]{ref-MorganCloud2024}
+Morgan, T. (2024a). Cloud reliability: A fictional example.
+\emph{Journal of Example Computing}, \emph{2}(1), 1--10.
+
+\bibitem[\citeproctext]{ref-MorganOperations2024}
+Morgan, T. (2024b). Operations at scale: A fictional example.
+\emph{Journal of Example Computing}, \emph{2}(2), 11--20.
+
+\bibitem[\citeproctext]{ref-ReviewAuthor2024}
+Review, J. (2024). A fictional review of earlier cloud research.
+\emph{Journal of Example Computing}, \emph{3}(1), 41--50.
+
+\bibitem[\citeproctext]{ref-ExampleThesis2023}
+Student, M. (2023). \emph{A fictional thesis on cloud service
+operations} {[}Master's thesis, Example University{]}.
+\url{https://example.org/theses/cloud-operations}
+
+\end{CSLReferences}
+
+\chapter*{Declaration of AI use}\label{declaration-of-ai-use}
+\addcontentsline{toc}{chapter}{Declaration of AI use}
+
+Include and adapt this section only when required by the applicable
+course or programme instructions:
+
+\begin{quote}
+I used {[}tool name and type{]} for {[}activities, such as
+brainstorming, code assistance, or language review{]}. I used it to
+{[}briefly explain how and why{]}. I reviewed and verified the relevant
+output and take responsibility for the submitted work.
+\end{quote}
+
+If no AI tools were used, state that only if the applicable instructions
+request or require it. Do not include this example unchanged if it does
+not accurately describe your use.
+
+
+
+
+\end{document}

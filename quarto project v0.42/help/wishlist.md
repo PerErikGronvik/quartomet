@@ -1,0 +1,5 @@
+# Ønskeliste
+
+| Område | Ønske og kontekst | User idea | Status / mulig oppfølging | user comment
+| --- | --- | --- | --- | --- |
+| Figurer i Quarto | Bildet og den automatisk nummererte tittelen er én Quarto-figur. Forklarende tekst som «Note.» vises som et eget avsnitt under figuren. I dagens mal er figurtittelen venstrejustert, og avstanden mellom bildet og noten er redusert. | Jeg synes fortsatt det er litt irriterende at noten ikke er del av samme element. Det er likevel greit å beholde den som eget avsnitt hvis en samlet løsning ikke er praktisk. | Mulig forbedring i et senere prosjekt: undersøk om bilde, automatisk nummerert tittel og note kan behandles som ett sammenhengende figurelement, samtidig som kryssreferanser fungerer og PDF-, HTML- og Word-utdata bevares uten unødig formatspesifikk kompleksitet. | not to be implemented yet |
