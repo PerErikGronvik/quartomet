@@ -15,6 +15,12 @@
 \setlength{\LTright}{\fill}
 
 \makeatletter
+\newcommand{\thesiscandidate}{$candidate$}
+\newcommand{\thesiscourse}{$course$}
+\newcommand{\thesiscredits}{$credits$}
+\newcommand{\thesisdepartment}{$department$}
+\newcommand{\thesisfaculty}{$faculty$}
+\newcommand{\thesisinstitution}{$institution$}
 \renewcommand{\maketitle}{%
   \begin{titlepage}
     \centering
@@ -24,14 +30,15 @@
     {\huge\bfseries \@title\par}
     \vspace{0.4cm}
     {\Large \@author\par}
+    {\large Candidate number \thesiscandidate\par}
     \vfill
-    {\large Project submitted as part of Applied Computer and Information Technology (ACITxxxx)\par}
-    {\large 10 credits\par}
+    {\large Project submitted as part of \thesiscourse\par}
+    {\large \thesiscredits\par}
     \vspace{1cm}
-    {\large Department of Computer Science\par}
-    {\large Faculty of Technology, Art and Design\par}
+    {\large \thesisdepartment\par}
+    {\large \thesisfaculty\par}
     \vspace{0.8cm}
-    {\Large OSLO METROPOLITAN UNIVERSITY\par}
+    {\Large \thesisinstitution\par}
     \vfill
     {\large \@date\par}
   \end{titlepage}%

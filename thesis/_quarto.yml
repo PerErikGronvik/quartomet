@@ -7,9 +7,11 @@ lang: en-GB
 
 format:
   pdf:
-    documentclass: scrreprt
+    documentclass: report
     classoption: 12pt
+    papersize: a4
     pdf-engine: lualatex
+    keep-tex: true
     pdf-standard: ua-2
     include-in-header: latex/preamble.tex
     number-sections: true
